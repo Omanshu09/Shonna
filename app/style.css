@@ -36,3 +36,15 @@ nav button:not(.main),.sound{background:#fff1f6;color:#412632;border-radius:99px
 .cards li{animation:none;background:#fff1f6;border:6px solid transparent;border-image:url(/leopard.svg) 24 round;border-radius:0;padding:10px;font-size:22px}.cards i{display:block;font-size:34px;font-style:normal}
 .letter{animation:none;box-shadow:0 20px 40px #0008}.envelope{border:6px solid #d98ca9;box-shadow:0 20px 40px #0007}
 @media(min-width:800px){main{margin-top:2dvh;height:96dvh;border-radius:32px}}
+
+main.soft{--ink:#412632;background:#fff3f7}
+.soft .words{background:none;box-shadow:none;padding:4px 6px;font-size:23px}.soft .words.big{border:0;font-size:29px}.soft .words p+p{font:400 18px/1.5 Figtree,sans-serif;margin-top:12px}
+.soft .frame{width:100%;height:56dvh;padding:0;background:none;border-radius:0;box-shadow:none;transform-origin:center}.soft .frame img{width:100%;height:100%;object-fit:contain;background:none;border-radius:0;filter:none}
+.soft .main,.soft .chip,.soft .sound,.soft nav button,.soft .zoom~*{background:#fbdde8;color:#6d2a48;border:0;box-shadow:none;padding:8px 20px}.soft button:disabled{opacity:.45}
+.soft .zoom{background:#fff3f7f5}
+.soft .cards li{border:0;border-image:none;border-radius:14px;background:#fce6ee}
+.check{list-style:none;padding:0;width:100%;text-align:left;flex:none}.check label{display:flex;gap:12px;align-items:center;min-height:38px;cursor:pointer}
+.check input{appearance:none;width:22px;height:22px;flex:none;border:1.5px solid #d98ca9;border-radius:6px;background:#fbdde8;transition:transform .25s}.check input:checked{background:#c4648c;transform:scale(1.12)}.check input:checked:after{content:"✓";display:block;color:#fff;text-align:center;line-height:19px}
+.soft .gift{margin-top:40px;box-shadow:0 10px 24px #a64b7033}
+.soft .reveal img{filter:none}.soft .envelope{border:0;box-shadow:0 10px 24px #a64b7033;width:280px;padding:80px 10px 0}
+.soft .letter{box-shadow:0 8px 24px #a64b7026}.soft progress{flex:none}

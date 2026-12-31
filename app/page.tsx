@@ -8,14 +8,13 @@ async function save(url:string,name:string){
   if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if((e as Error).name==="AbortError")return}}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
 }
-async function saveWishes(){
-  await document.fonts.load('600 60px Caveat');await document.fonts.load('500 60px "Bodoni Moda"');
-  const c=document.createElement("canvas");c.width=1200;c.height=2100;const x=c.getContext("2d")!;
-  x.fillStyle="#fff1f6";x.fillRect(0,0,1200,2100);
-  for(let i=0;i<46;i++){const px=i%2?40:1160,py=i*47;x.fillStyle="#e6c3a2";x.beginPath();x.ellipse(px,py,18,12,i,0,7);x.fill();x.strokeStyle="#412632";x.lineWidth=6;x.beginPath();x.arc(px,py,24,i,i+4);x.stroke()}
-  x.fillStyle="#412632";x.textAlign="center";x.font='500 64px "Bodoni Moda"';x.fillText("Things I'd love to do with you",600,150);
-  x.font="600 50px Caveat";wishes.forEach((w,i)=>x.fillText(w,600,270+i*65));
-  save(c.toDataURL("image/png"),"pihu-2027-wishlist.png");
+async function saveList(items:string[],done:string[]){
+  await document.fonts.load('400 40px Figtree');await document.fonts.load('500 60px "Bodoni Moda"');
+  const c=document.createElement("canvas");c.width=1200;c.height=300+items.length*90;const x=c.getContext("2d")!;
+  x.fillStyle="#fff5f8";x.fillRect(0,0,c.width,c.height);
+  x.fillStyle="#412632";x.font='500 68px "Bodoni Moda"';x.fillText("Our 2027 Checklist ❤️",120,160);
+  items.forEach((w,i)=>{const y=270+i*90;x.strokeStyle="#c4648c";x.lineWidth=4;x.strokeRect(120,y-36,44,44);x.fillStyle="#c4648c";x.font="400 40px Figtree";if(done.includes(w))x.fillText("✓",124,y);x.fillStyle="#412632";x.fillText(w,200,y)});
+  save(c.toDataURL("image/png"),"our-2027-checklist.png");
 }
 function useMusic(){
   const ac=useRef<AudioContext|null>(null),gain=useRef<GainNode|null>(null),[on,setOn]=useState(true);
@@ -38,11 +37,11 @@ const Words=({text}:{text:string})=><motion.p initial="a" animate="b" transition
 const tap={whileHover:{scale:1.05},whileTap:{scale:.94}};
 
 export default function Page(){
-  const [intro,setIntro]=useState(true),[n,setN]=useState(0),[open,setOpen]=useState(false),[answer,setAnswer]=useState(""),[zoom,setZoom]=useState(0);
+  const [intro,setIntro]=useState(true),[n,setN]=useState(0),[open,setOpen]=useState(false),[zoom,setZoom]=useState(0),[done,setDone]=useState<string[]>([]);
   const lock=useRef(0),touch=useRef(0),drag=useRef(0),music=useMusic(),s=scenes[n];
-  const go=(d:number)=>{if(Date.now()-lock.current<500)return;lock.current=Date.now();setOpen(false);setN(v=>Math.max(0,Math.min(scenes.length-1,v+d)))};
+  const go=(d:number)=>{if(s.kind==="end"||(d>0&&s.kind==="gift"&&!open))return;if(Date.now()-lock.current<500)return;lock.current=Date.now();setOpen(false);setN(v=>Math.max(0,Math.min(scenes.length-1,v+d)))};
   const enter=()=>{music.start();setIntro(false)};
-  const replay=()=>{setN(0);setOpen(false);setAnswer("");setIntro(true)};
+  const replay=()=>{setN(0);setOpen(false);setDone([]);setIntro(true)};
   useEffect(()=>{const q=scenes[n+1]?.p;if(q)new Image().src=`/p/${q}.webp`},[n]);
   useEffect(()=>{const k=(e:KeyboardEvent)=>{if(intro){if(e.key==="Escape")enter();return}if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);if(e.key==="Escape")setZoom(0)};addEventListener("keydown",k);return()=>removeEventListener("keydown",k)});
 
@@ -54,25 +53,25 @@ export default function Page(){
     <div className="plate"><h1><Words text="Happy New Year, my Shonna."/></h1><Words text="2027 looks a little more beautiful already."/></div>
     <motion.button className="main" onClick={enter} animate={{scale:[1,1.07,1]}} transition={{duration:1.6,repeat:Infinity}} whileHover={{boxShadow:"0 0 30px #ff7fb0"}}>Tap to enter</motion.button>
   </main>:
-  <main className={s.kind==="gift"||s.kind==="letter"||s.kind==="end"?"dark":n%9>4?"rose":""}
+  <main className={"soft"}
     onTouchStart={e=>touch.current=e.touches[0].clientX}
-    onTouchEnd={e=>{const d=e.changedTouches[0].clientX-touch.current;if(Math.abs(d)>70&&s.kind!=="gift")go(d<0?1:-1)}}>
+    onTouchEnd={e=>{const d=e.changedTouches[0].clientX-touch.current;if(Math.abs(d)>70)go(d<0?1:-1)}}>
     <progress value={n+1} max={scenes.length} aria-label="Progress"/>
-    <button className="sound" onClick={music.toggle}>{music.on?"Sound on":"Sound off"}</button>
-    {[0,1,2].map(i=><motion.span key={i} aria-hidden className={`deco d${i}`} animate={{y:[0,-18,0],rotate:[0,25,0]}} transition={{duration:5+i,repeat:Infinity}}>✦</motion.span>)}
+    {s.kind!=="end"?<button className="sound" onClick={music.toggle}>{music.on?"Sound on":"Sound off"}</button>:<span/>}
     <AnimatePresence mode="wait"><motion.section key={n} initial={{opacity:0,x:40}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-40}} transition={{duration:.3}}>
-      {s.p&&<motion.button className="frame" aria-label="View photo" onClick={()=>setZoom(s.p!)} initial={{scale:.8,rotate:n%2?7:-7}} animate={{scale:1,rotate:n%2?1.5:-1.5}} transition={{type:"spring"}} {...tap}><motion.img src={`/p/${s.p}.webp`} alt="Pihu" animate={{y:[0,-7,0]}} transition={{duration:5,repeat:Infinity}}/></motion.button>}
-      {s.t.length>0&&!(s.kind==="gift"&&open)&&<div className={s.p?"words plate":"words plate big"} aria-live="polite">{s.t.map(t=><Words key={t} text={t}/>)}</div>}
-      {s.kind==="ask"&&(answer?<motion.p className="plate hand" initial={{scale:0,rotate:-12}} animate={{scale:1,rotate:0}} transition={{type:"spring"}}>{answer}</motion.p>:<div>{[["Yes, obviously.","Achha? Then let me show you something else."],["I'm still deciding.","Fair enough, Panda. I've saved some good things for later."]].map(([q,a])=><motion.button key={q} className="chip" {...tap} onClick={()=>setAnswer(a)}>{q}</motion.button>)}</div>)}
+      {s.p&&<motion.button className="frame" aria-label="View photo" onClick={()=>setZoom(s.p!)} initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.8}}><img src={`/p/${s.p}.webp`} alt="Pihu"/></motion.button>}
+      {s.t.length>0&&!(s.kind==="gift"&&open)&&<div className={s.p?"words":"words big"} aria-live="polite">{s.t.map(t=><Words key={t} text={t}/>)}</div>}
+      {s.kind==="glimpse"&&<motion.button className="chip" {...tap} onClick={()=>go(1)}>Continue</motion.button>}
       {s.kind==="plans"&&<ul className="cards">{plans.map(([e,t],i)=><motion.li key={t} initial={{opacity:0,y:30}} whileInView={{opacity:1,y:0}} transition={{delay:(i%4)*.12}} {...tap}><motion.i animate={{y:[0,-5,0]}} transition={{duration:2.5,delay:i*.2,repeat:Infinity}}>{e}</motion.i>{t}</motion.li>)}</ul>}
-      {s.kind==="gift"&&(!open?<><motion.button className="gift" aria-label="Untie the ribbon and open" animate={{rotate:[0,-3,3,0]}} transition={{duration:1,repeat:Infinity,repeatDelay:1.5}} onClick={()=>setOpen(true)} onPointerDown={e=>{drag.current=e.clientY;e.currentTarget.setPointerCapture(e.pointerId)}} onPointerUp={e=>{if(Math.abs(e.clientY-drag.current)>30)setOpen(true)}}><span/></motion.button><p className="hand">Ready, Pihu? Tap or pull the ribbon.</p></>:
-        <motion.div className="reveal" initial={{opacity:0,scale:.6,filter:"blur(24px)"}} animate={{opacity:1,scale:1,filter:"blur(0px)"}} transition={{duration:2.2}}><img src="/imagined-together-2027.jpg" alt="An AI-generated, imagined picture of the two of us"/><p>Imagined, not a memory.</p><button className="chip" onClick={()=>save("/imagined-together-2027.jpg","imagined-together-2027.jpg")}>Save picture</button></motion.div>)}
-      {s.kind==="wish"&&<><motion.ul className="wish" initial={{opacity:0,y:50}} animate={{opacity:1,y:0}}>{wishes.map((w,i)=><li key={i}>{w}</li>)}</motion.ul><button className="chip" onClick={saveWishes}>Save wishlist</button></>}
-      {s.kind==="letter"&&(!open?<motion.button className="envelope" {...tap} animate={{y:[0,-10,0]}} transition={{duration:3,repeat:Infinity}} onClick={()=>setOpen(true)}>Open your letter</motion.button>:
+      {s.kind==="gift"&&<AnimatePresence mode="wait">{!open?<motion.button key="box" className="gift" aria-label="Tap to open the box" exit={{opacity:0,scale:1.15}} transition={{duration:.7}} {...tap} onClick={()=>setOpen(true)}><motion.span exit={{y:-90,opacity:0}}/></motion.button>:
+        <motion.div key="pic" className="reveal" initial={{opacity:0,y:30,filter:"blur(18px)"}} animate={{opacity:1,y:0,filter:"blur(0px)"}} transition={{duration:1.8}}><img src="/imagined-together-2027.jpg" alt="An imagined picture of the two of us"/><p>Not a memory just yet, but a little glimpse of something I'd love for us to make real in 2027.</p><p className="hand">Some imaginations deserve their own photographs.</p><div><button className="chip" onClick={()=>save("/imagined-together-2027.jpg","imagined-together-2027.jpg")}>Save picture</button><button className="chip" onClick={()=>go(1)}>Continue</button></div></motion.div>}</AnimatePresence>}
+      {s.kind==="wish"&&<><ul className="check">{wishes.map((w,i)=><motion.li key={w} initial={{opacity:0,x:-14}} whileInView={{opacity:1,x:0}} viewport={{once:true}} transition={{delay:(i%9)*.05}}><label><input type="checkbox" checked={done.includes(w)} onChange={()=>setDone(d=>d.includes(w)?d.filter(v=>v!==w):[...d,w])}/><span>{w}</span></label></motion.li>)}</ul>
+        <div><button className="chip" disabled={!done.length} onClick={()=>saveList(wishes.filter(w=>done.includes(w)),done)}>Save Our Checklist</button><button className="chip" onClick={()=>saveList(wishes,done)}>Save full list</button></div></>}
+      {s.kind==="letter"&&(!open?<motion.button className="envelope" {...tap} animate={{y:[0,-10,0]}} transition={{duration:3,repeat:Infinity}} onClick={()=>setOpen(true)}>Tap to open my emotions.</motion.button>:
         <><button className="chip" onClick={()=>save(letter.image,letter.file)}>Save letter</button><motion.img className="letter" src={letter.image} alt={letter.alt} style={{transformOrigin:"top",transformPerspective:900}} initial={{rotateX:-95,opacity:0}} animate={{rotateX:0,opacity:1}} transition={{duration:2.4,ease:"easeOut"}}/></>)}
-      {s.kind==="end"&&<><button className="chip" onClick={()=>go(-1)}>Read it again</button><button className="chip" onClick={replay}>Replay</button></>}
+      {s.kind==="end"&&<motion.button className="chip" {...tap} onClick={replay}>Replay</motion.button>}
     </motion.section></AnimatePresence>
-    <nav>{n>0?<button onClick={()=>go(-1)}>Back</button>:<span/>}{s.kind!=="end"&&<motion.button className="main" {...tap} onClick={()=>go(1)}>{s.kind==="gift"&&!open?"Skip for now":"Continue"}</motion.button>}</nav>
+    {s.kind!=="end"&&<nav>{n>0?<button onClick={()=>go(-1)}>Back</button>:<span/>}{!["gift","glimpse"].includes(s.kind||"")&&<motion.button className="main" {...tap} onClick={()=>go(1)}>Continue</motion.button>}</nav>}
     {zoom>0&&<button className="zoom" onClick={()=>setZoom(0)} aria-label="Close photo"><img src={`/p/${zoom}.webp`} alt="Pihu"/></button>}
   </main>}</MotionConfig>;
 }
