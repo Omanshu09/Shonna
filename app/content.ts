@@ -23,5 +23,5 @@ say("Thank you for your time, your care and your support.",17),
 {t:[],kind:"letter"},
 {t:["Thank you so much for everything, my dear Shonna. ❤️","Here's to making 2027 our year, creating countless beautiful memories and turning those little dreams into moments we can cherish together."],kind:"end"}];
 export const scenes=full;
-export const plans=[["🤝","Our first meeting"],["☕","Coffee together"],["👟","Matching Speedcats"],["🛍️","Shopping together"],["🏎️","Go-karting"],["🚗","A long car ride"],["🌌","Stargazing"],["⛰️","Dehradun and Mussoorie"],["😄","More laughter"],["🌷","Countless ordinary moments"]];
+export const plans=[["🤝","Our first meeting"],["☕","Coffee together"],["👟","Matching Speedcats"],["🛍️","Shopping together"],["🏎️","Go-karting"],["🚗","A long car ride"],["🌌","Stargazing"],["⛰️","Dehradun and Mussoorie"],["😄","More laughter"],["🌷","Countless special moments"]];
 export const wishes=['Our first meet', 'Coffee time with cookies', 'Matching Speedcats', 'Exploring cafes in Dehradun', 'Exploring Mussoorie', 'Go-karting together', 'A long car ride', 'Stargazing together', 'Shopping together', 'Finding the perfect bag', 'Watching the sunset together', 'Sharing smiles', 'A photo booth visit', 'Trying different street foods', 'Visiting a bookstore', 'The Weeknd concert', 'Matching sneakers', 'Matching hoodies'];
