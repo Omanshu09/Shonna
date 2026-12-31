@@ -40,7 +40,7 @@ export default function Page(){
   const [intro,setIntro]=useState(true),[n,setN]=useState(0),[open,setOpen]=useState(false),[zoom,setZoom]=useState(0),[done,setDone]=useState<string[]>([]);
   const lock=useRef(0),touch=useRef(0),drag=useRef(0),music=useMusic(),s=scenes[n];
   const go=(d:number)=>{if(s.kind==="end"||(d>0&&s.kind==="gift"&&!open))return;if(Date.now()-lock.current<500)return;lock.current=Date.now();setOpen(false);setN(v=>Math.max(0,Math.min(scenes.length-1,v+d)))};
-  const enter=()=>{music.start();setIntro(false)};
+  const enter=()=>{setIntro(false)};
   const replay=()=>{setN(0);setOpen(false);setDone([]);setIntro(true)};
   const cache=useRef<HTMLImageElement[]>([]);   useEffect(()=>{cache.current=[...Array.from({length:30},(_,i)=>`/p/${i+1}.webp`),"/imagined-together-2027.jpg",letter.image].map(src=>{const im=new Image();im.src=src;return im})},[]);
   useEffect(()=>{const k=(e:KeyboardEvent)=>{if(intro){if(e.key==="Escape")enter();return}if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);if(e.key==="Escape")setZoom(0)};addEventListener("keydown",k);return()=>removeEventListener("keydown",k)});
@@ -57,7 +57,6 @@ export default function Page(){
     onTouchStart={e=>touch.current=e.touches[0].clientX}
     onTouchEnd={e=>{const d=e.changedTouches[0].clientX-touch.current;if(Math.abs(d)>70)go(d<0?1:-1)}}>
     <progress value={n+1} max={scenes.length} aria-label="Progress"/>
-    {s.kind!=="end"?<button className="sound" onClick={music.toggle}>{music.on?"Sound on":"Sound off"}</button>:<span/>}
     <AnimatePresence mode="wait"><motion.section key={n} initial={{opacity:0,x:40}} animate={{opacity:1,x:0}} exit={{opacity:0,x:-40}} transition={{duration:.3}}>
       {s.p&&<motion.button className="frame" aria-label="View photo" onClick={()=>setZoom(s.p!)} initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.8}}><img src={`/p/${s.p}.webp`} alt="Pihu"/></motion.button>}
       {s.t.length>0&&!(s.kind==="gift"&&open)&&<div className={s.p?"words":"words big"} aria-live="polite">{s.t.map(t=><Words key={t} text={t}/>)}</div>}
