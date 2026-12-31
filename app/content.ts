@@ -4,7 +4,7 @@ const caps:Record<number,string>={1: 'The hills behind you, the slate roof above
 const say=(t:string,p?:number):S=>({t:[t],p});
 const full:S[]=[
 say("This is for you.",30),
-say("A beautiful New Year deserves something very beautiful for my Shonna.",24),
+say("A beautiful New Year deserves something very beautiful.",24),
 say("This little corner of the internet is just for you, made with all my love.",26),
 say("We first connected in February 2026.",29),
 say("No meetings, no coffee together and no photographs too.",27),
