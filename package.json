@@ -1,3 +1,1 @@
-{"name":"my-loving-shonna","private":true,"scripts":{"dev":"next dev","build":"next build"},
-"dependencies":{"next":"^15","react":"^19","react-dom":"^19","@fontsource/bodoni-moda":"^5","@fontsource/figtree":"^5","@fontsource/caveat":"^5"},
-"devDependencies":{"typescript":"^5","@types/react":"^19","@types/node":"^22"}}
+{"name":"my-loving-shonna","private":true,"scripts":{"dev":"next dev","build":"next build"},"dependencies":{"@fontsource/bodoni-moda":"^5","@fontsource/caveat":"^5","@fontsource/figtree":"^5","framer-motion":"^12.43.0","next":"^15","react":"^19","react-dom":"^19"},"devDependencies":{"@types/node":"^22","@types/react":"^19","typescript":"^5"}}
