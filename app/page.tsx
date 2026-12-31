@@ -42,7 +42,7 @@ export default function Page(){
   const go=(d:number)=>{if(s.kind==="end"||(d>0&&s.kind==="gift"&&!open))return;if(Date.now()-lock.current<500)return;lock.current=Date.now();setOpen(false);setN(v=>Math.max(0,Math.min(scenes.length-1,v+d)))};
   const enter=()=>{music.start();setIntro(false)};
   const replay=()=>{setN(0);setOpen(false);setDone([]);setIntro(true)};
-  useEffect(()=>{const q=scenes[n+1]?.p;if(q)new Image().src=`/p/${q}.webp`},[n]);
+  const cache=useRef<HTMLImageElement[]>([]);   useEffect(()=>{cache.current=[...Array.from({length:30},(_,i)=>`/p/${i+1}.webp`),"/imagined-together-2027.jpg",letter.image].map(src=>{const im=new Image();im.src=src;return im})},[]);
   useEffect(()=>{const k=(e:KeyboardEvent)=>{if(intro){if(e.key==="Escape")enter();return}if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);if(e.key==="Escape")setZoom(0)};addEventListener("keydown",k);return()=>removeEventListener("keydown",k)});
 
   return <MotionConfig reducedMotion="user">{intro?<main className="intro dark"
